@@ -22,7 +22,16 @@ public:
 	Time(const Time& a)
 	{
 		_year = a._year;
+		_month = a._month;
+		_day = a._day;
 		cout << "拷贝函数" << endl;
+	}
+	//运算符重载
+	bool operator==(const Time& a)
+	{
+		return _year == a._year
+		     &&_month == a._month
+		     &&_day == a._day;
 	}
 private:
 	int _year;
@@ -35,6 +44,15 @@ void _time(Time &a) {
 	cout << "进入函数" << endl;
 }
 
+//运算符重载
+/*bool operator==(const Time& a, const Time& b)
+{
+	return a._year == b._year
+		&& a._month == b._month
+		&& a._day == b._day;
+}            //这里报错是因为这些变量在类中属于私有，无法访问
+*/
+
 int main()
 {
 	Time A1;
@@ -42,6 +60,8 @@ int main()
 	//拷贝构造
 	Time A3(A2);//Time A3 = A2；
 	_time(A2);
+	cout<<A3.operator==(A2)<<endl;
+//	cout << (A3 == A2) << endl;  //第二个运算符重载用法
 	return 0;
 }
 
