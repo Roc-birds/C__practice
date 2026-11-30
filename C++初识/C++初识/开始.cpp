@@ -61,7 +61,10 @@ int main()
 	Time A3(A2);//Time A3 = A2；
 	_time(A2);
 	cout<<A3.operator==(A2)<<endl;
-//	cout << (A3 == A2) << endl;  //第二个运算符重载用法
+	//第一个函数重载应用
+
+//	cout << (A3 == A2) << endl;
+// //第二个运算符重载用法
 	return 0;
 }
 
