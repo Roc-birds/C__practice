@@ -33,6 +33,17 @@ public:
 		     &&_month == a._month
 		     &&_day == a._day;
 	}
+	//赋值重载
+	Time& operator=(const Time& p)
+	{
+		if (this != &p)
+		{
+			_year = p._year;
+			_month = p._month;
+			_day = p._day;
+			return *this;
+		}
+	}
 private:
 	int _year;
 	int _month;
@@ -61,10 +72,11 @@ int main()
 	Time A3(A2);//Time A3 = A2；
 	_time(A2);
 	cout<<A3.operator==(A2)<<endl;
-	//第一个函数重载应用
+	//第一个运算符重载应用
 
-//	cout << (A3 == A2) << endl;
-// //第二个运算符重载用法
+//	cout << (A3 == A2) << endl;//第二个运算符重载用法
+	Time A5;
+	A5 = A1 = A2;
 	return 0;
 }
 
