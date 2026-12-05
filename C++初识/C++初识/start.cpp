@@ -30,7 +30,7 @@ bool Time::operator==(const Time& a)
 		&& _month == a._month
 		&& _day == a._day;
 }
-//赋值重载
+//赋值重载1
 Time& Time::operator=(const Time& p)
 {
 	if (this != &p)
@@ -48,11 +48,10 @@ void _time(Time& a) {
 	cout << "进入函数" << endl;
 }
 
-//运算符重载
+//运算符重载2
 /*bool operator==(const Time& a, const Time& b)
 {
 	return a._year == b._year
 		&& a._month == b._month
 		&& a._day == b._day;
-}            //这里报错是因为这些变量在类中属于私有，无法访问
-*/
+}*/            //这里报错是因为这些变量在类中属于私有，无法访问，但可以可以设置为 友元函数

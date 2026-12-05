@@ -3,6 +3,7 @@
 using namespace std;
 class Time {
 public:
+	//friend bool operator==(const Time& a, const Time& b);    // ÓÑÔªº¯ÊıÉùÃ÷
 	Time(int year = 2000, int month = 1, int day = 1);
 	~Time();
 		Time(const Time& a);

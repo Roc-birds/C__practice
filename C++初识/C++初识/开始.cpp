@@ -10,22 +10,11 @@ int main()
 	cout<<A3.operator==(A2)<<endl;
 	//第一个运算符重载应用
 
-//	cout << (A3 == A2) << endl;//第二个运算符重载用法
+//cout << (A3 == A2) << endl;//第二个运算符重载用法
 	Time A5;
 	A5 = A1 = A2;
 	return 0;
 }
-
-//运算符重载
-/*bool operator==(const Time& a, const Time& b)
-{
-	return a._year == b._year
-		&& a._month == b._month
-		&& a._day == b._day;
-}            //这里报错是因为这些变量在类中属于私有，无法访问
-*/
-
-
 
 /*
 #include<iostream>
