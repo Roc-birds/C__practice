@@ -21,14 +21,20 @@ public:
 		:_year(year)
 		, _month(month)
 		, _day(day)
-		,_century(20)
+		
 	{}
+	 static int GetTime() {
+		return Millisecond;         //静态函数，使用的必须是静态变量，可通过此函数访问私有
+	 }
+		 
 private:
 	int _year;
 	int _month;
 	int _day;
 	int _century = 19;  //缺省值
+	static double Millisecond;                 //静态变量
 };
+double Date::Millisecond = 0;                   //类中的静态变量需要在类外面初始化
 int main()
 {
 	Date a;
@@ -38,4 +44,5 @@ int main()
 	Date A1 = { 2006,12,8 };//多值时，要用{}括住
 	Test B1 = 1;//单值时可以直接写
 
+	cout << Date::GetTime << endl;       //访问静态变量
 }
