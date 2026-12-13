@@ -54,5 +54,7 @@ int main()
 
 	cout << Date::GetTime() << endl;       //访问静态变量
 
-	Date::Printf{ A2 };
+	Date::Printf{ A2 };      //内部类共有函数的使用
+
+	Date();     //匿名对象，生命周期只有一行
 }
