@@ -4,20 +4,20 @@ void _game()
 {
 	char ret;
 	char board[line][column];
-	init_board(board, line, column);
-	printf_board(board, line, column);
+	init_board goal(board, line, column);
+	goal.printf_board(board, line, column);
 	while (1)
 	{
-		play_move(board, line, column);
-		printf_board(board, line, column);
-		ret = is_win(board, line, column);
+		goal.play_move(board, line, column);
+		goal.printf_board(board, line, column);
+		ret = goal.is_win(board, line, column);
 		if (ret != 'N')
 		{
 			break;
 		}
-		pc_move(board, line, column);
-		printf_board(board, line, column);
-		ret = is_win(board, line, column);
+		goal.pc_move(board, line, column);
+		goal.printf_board(board, line, column);
+		ret = goal.is_win(board, line, column);
 		if (ret != 'N')
 		{
 			break;
@@ -26,15 +26,15 @@ void _game()
 	}
 	if (ret == '*')
 	{
-		printf("玩家赢\n");
+		cout << "玩家赢" << endl;
 	}
 	else if (ret == '#')
 	{
-		printf("电脑赢\n");
+		cout << "电脑赢" << endl;
 	}
 	else
 	{
-		printf("平局\n");
+		cout << "平局" << endl;
 	}
 }
 int main()
@@ -44,18 +44,18 @@ int main()
 	do
 	{
 		menu();
-		printf("选一个:\n");
-		scanf("%d", &input);
+		cout << "选一个:" << endl;
+		cin >> input;
 		switch (input)
 		{
 		case 0:
-			printf("滚吧");
+			cout << "滚吧";
 			break;
 		case 1:
 			_game();
 			break;
 		default:
-			printf("眼瞎啊");
+			cout << "眼瞎啊";
 			break;
 		}
 	} while (input);

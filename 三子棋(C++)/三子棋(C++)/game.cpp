@@ -1,14 +1,15 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include "game.h"
+
 void menu()
 {
-	printf("*****************\n");
-	printf("*****1,play******\n");
-	printf("*****0.end******\n");
-	printf("*****************\n");
+	cout<<"*****************"<< endl;
+	cout << "*****1,play******" << endl;
+	cout << "*****0.end******" << endl;
+	cout << "*****************" << endl;
 }
 
-void init_board(char a[line][column], int i, int j)
+ init_board::init_board(char a[line][column], int i, int j)
 {
 	for (int x = 0; x < line; x++)
 	{
@@ -17,47 +18,47 @@ void init_board(char a[line][column], int i, int j)
 	}
 }
 
-void printf_board(char a[line][column], int i, int j)
+ void init_board::printf_board(char a[line][column], int i, int j)
 {
 	for (int x = 0; x < line; x++)
 	{
 		for (int y = 0; y < column; y++)
 		{
-			printf(" %c ", a[x][y]);
+			cout<<' '<< a[x][y];
 			if (y < column - 1)
 			{
-				printf("|");
+				cout << " |";
 			}
 		}
-		printf("\n");
+		cout << endl;
 		for (int y = 0; y < column; y++)
 		{
 			if (x < line - 1)
 			{
-				printf("---");
+				cout << "---";
 				if (y < column - 1)
 				{
-					printf("|");
+					cout << "|";
 				}
 			}
 
 
 		}
-		printf("\n");
+		cout << endl;
 	}
 }
 
-void play_move(char a[line][column], int i, int j)
+ void init_board::play_move(char a[line][column], int i, int j)
 {
 	printf("请移动\n");
 	while (1)
 	{
-		printf("输入落子位置坐标，以空格分开：");
+		cout << "输入落子位置坐标，以空格分开：";
 		int q = 0, p = 0;
 		if (scanf("%d %d", &q, &p) != 2)
 		{
 			while (getchar() != '\n')
-				printf("输入合法数字\n");
+			cout << "输入合法数字" << endl;
 			continue;
 		}
 		if (q > 0 && q <= line && p > 0 && p <= column)
@@ -69,12 +70,12 @@ void play_move(char a[line][column], int i, int j)
 			}
 			else
 			{
-				printf("已被占用\n");
+				cout << "已被占用" << endl;
 			}
 		}
 		else
 		{
-			printf("无效位置\n");
+			cout << "无效位置" << endl;
 		}
 	}
 }
@@ -87,14 +88,14 @@ static bool is_full(char a[line][column], int i, int j)
 		{
 			if (a[r][R] == ' ')
 			{
-				return 0;
+				return false;
 			}
 		}
 	}
-	return 1;
+	return true;
 }
 
-char is_win(char a[line][column], int i, int j)
+char init_board::is_win(char a[line][column], int i, int j)
 {
 	for (int n = 0; n < line; n++)
 	{
@@ -130,9 +131,9 @@ char is_win(char a[line][column], int i, int j)
 
 
 
-void pc_move(char a[line][column], int i, int j)
+void init_board::pc_move(char a[line][column], int i, int j)
 {
-	printf("电脑移动\n");
+	cout << "电脑移动" << endl;
 	while (1)
 	{
 		int x = rand() % line;
