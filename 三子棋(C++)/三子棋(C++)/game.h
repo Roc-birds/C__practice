@@ -9,8 +9,6 @@ class init_board
 {
 public:
 	init_board(char a[line][column], int i, int j);
-	:i=3
-	,j=3
 	void printf_board(char a[line][column], int i = 3, int j = 3);
 	void play_move(char a[line][column], int i = 3, int j = 3);
 	char is_win(char a[line][column], int i = 3, int j = 3);
