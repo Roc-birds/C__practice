@@ -9,7 +9,7 @@ void menu()
 	cout << "*****************" << endl;
 }
 
- init_board::init_board(char a[line][column], int i, int j)
+ init_board::init_board(int i)
 {
 	for (int x = 0; x < line; x++)
 	{
@@ -18,7 +18,7 @@ void menu()
 	}
 }
 
- void init_board::printf_board(char a[line][column], int i, int j)
+ void init_board::printf_board(init_board& m)
 {
 	for (int x = 0; x < line; x++)
 	{
@@ -48,7 +48,7 @@ void menu()
 	}
 }
 
- void init_board::play_move(char a[line][column], int i, int j)
+ void init_board::play_move(init_board& m)
 {
 	printf("ÇëÒÆ¶¯\n");
 	while (1)
@@ -80,13 +80,13 @@ void menu()
 	}
 }
 
-static bool is_full(char a[line][column], int i, int j)
+bool init_board::is_full(const init_board& m)
 {
 	for (int r = 0; r < line; r++)
 	{
 		for (int R = 0; R < column; R++)
 		{
-			if (a[r][R] == ' ')
+			if (m.a[r][R] == ' ')
 			{
 				return false;
 			}
@@ -95,7 +95,7 @@ static bool is_full(char a[line][column], int i, int j)
 	return true;
 }
 
-char init_board::is_win(char a[line][column], int i, int j)
+char init_board::is_win(const init_board& m)
 {
 	for (int n = 0; n < line; n++)
 	{
@@ -119,7 +119,7 @@ char init_board::is_win(char a[line][column], int i, int j)
 	{
 		return a[0][2];
 	}
-	if (is_full(a, i, j))
+	if (is_full(m))
 	{
 		return 'V';
 	}
@@ -131,7 +131,7 @@ char init_board::is_win(char a[line][column], int i, int j)
 
 
 
-void init_board::pc_move(char a[line][column], int i, int j)
+void init_board::pc_move(init_board& m)
 {
 	cout << "µçÄÔÒÆ¶¯" << endl;
 	while (1)

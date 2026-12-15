@@ -8,12 +8,13 @@ void menu();
 class init_board
 {
 public:
-	init_board(char a[line][column], int i, int j);
-	void printf_board(char a[line][column], int i = 3, int j = 3);
-	void play_move(char a[line][column], int i = 3, int j = 3);
-	char is_win(char a[line][column], int i = 3, int j = 3);
-	void pc_move(char a[line][column], int i = 3, int j = 3);
+	friend bool is_full(const init_board& m);
+	init_board(int i =1);
+	void printf_board(init_board & m);
+	void play_move(init_board& m);
+	char is_win(const init_board& m);
+	void pc_move(init_board& m);
 private:
-	int i;
-	int j;
+	char a[3][3];
+	static bool is_full(const init_board& m);
 };
