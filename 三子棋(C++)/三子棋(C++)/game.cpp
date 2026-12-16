@@ -92,7 +92,7 @@ bool Board::is_full() const
 	return true;
 }
 
-char Board::is_win()
+char Board::is_win() const
 {
 	for (int n = 0; n < row; n++)
 	{
