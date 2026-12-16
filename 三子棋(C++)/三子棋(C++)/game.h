@@ -8,13 +8,8 @@ void menu();
 class Board
 {
 public:
-<<<<<<< HEAD
      Board();
 	 
-=======
-     Board(int i =1);
-	 bool is_full() const;
->>>>>>> master
 	void display_board();
 	void play_move();
 	char is_win();
