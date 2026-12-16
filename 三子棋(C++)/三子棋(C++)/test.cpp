@@ -3,21 +3,21 @@
 void _game()
 {
 	char ret;
-	init_board goal;
-	goal.printf_board(goal);
+	Board goal;
+	goal.display_board();
 	while (1)
 	{
 		
-		goal.play_move(goal);
-		goal.printf_board(goal);
-		ret = goal.is_win(goal);
+		goal.play_move();
+		goal.display_board();
+		ret = goal.is_win();
 		if (ret != 'N')
 		{
 			break;
 		}
-		goal.pc_move(goal);
-		goal.printf_board(goal);
-		ret = goal.is_win(goal);
+		goal.pc_move();
+		goal.display_board();
+		ret = goal.is_win();
 		if (ret != 'N')
 		{
 			break;

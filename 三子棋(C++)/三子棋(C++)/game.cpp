@@ -1,6 +1,5 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include "game.h"
-
 void menu()
 {
 	cout<<"*****************"<< endl;
@@ -9,48 +8,46 @@ void menu()
 	cout << "*****************" << endl;
 }
 
- init_board::init_board(int i)
+Board::Board()
 {
-	for (int x = 0; x < line; x++)
+	for (int x = 0; x < row; x++)
 	{
-		for (int y = 0; y < column; y++)
+		for (int y = 0; y < col; y++)
 			a[x][y] = ' ';
 	}
 }
 
- void init_board::printf_board(init_board& m)
+ void Board::display_board()
 {
-	for (int x = 0; x < line; x++)
+	for (int x = 0; x < row; x++)
 	{
-		for (int y = 0; y < column; y++)
+		for (int y = 0; y < col; y++)
 		{
 			cout<<' '<< a[x][y];
-			if (y < column - 1)
+			if (y < col - 1)
 			{
 				cout << " |";
 			}
 		}
 		cout << endl;
-		for (int y = 0; y < column; y++)
+		for (int y = 0; y < col; y++)
 		{
-			if (x < line - 1)
+			if (x < row - 1)
 			{
 				cout << "---";
-				if (y < column - 1)
+				if (y < col - 1)
 				{
 					cout << "|";
 				}
 			}
-
-
 		}
 		cout << endl;
 	}
 }
 
- void init_board::play_move(init_board& m)
+ void Board::play_move()
 {
-	printf("请移动\n");
+	cout << "请移动" << endl;
 	while (1)
 	{
 		cout << "输入落子位置坐标，以空格分开：";
@@ -61,7 +58,7 @@ void menu()
 			cout << "输入合法数字" << endl;
 			continue;
 		}
-		if (q > 0 && q <= line && p > 0 && p <= column)
+		if (q > 0 && q <= row && p > 0 && p <= col)
 		{
 			if (a[q - 1][p - 1] == ' ')
 			{
@@ -80,13 +77,13 @@ void menu()
 	}
 }
 
-bool init_board::is_full(const init_board& m)
+bool Board::is_full() const
 {
-	for (int r = 0; r < line; r++)
+	for (int r = 0; r < row; r++)
 	{
-		for (int R = 0; R < column; R++)
+		for (int R = 0; R < col; R++)
 		{
-			if (m.a[r][R] == ' ')
+			if (a[r][R] == ' ')
 			{
 				return false;
 			}
@@ -95,16 +92,16 @@ bool init_board::is_full(const init_board& m)
 	return true;
 }
 
-char init_board::is_win(const init_board& m)
+char Board::is_win()
 {
-	for (int n = 0; n < line; n++)
+	for (int n = 0; n < row; n++)
 	{
 		if (a[n][0] == a[n][1] && a[n][0] == a[n][2] && a[n][0] != ' ')
 		{
 			return a[n][0];
 		}
 	}
-	for (int m = 0; m < column; m++)
+	for (int m = 0; m < col; m++)
 	{
 		if (a[0][m] == a[1][m] && a[0][m] == a[2][m] && a[0][m] != ' ')
 		{
@@ -119,7 +116,7 @@ char init_board::is_win(const init_board& m)
 	{
 		return a[0][2];
 	}
-	if (is_full(m))
+	if (is_full())
 	{
 		return 'V';
 	}
@@ -131,13 +128,13 @@ char init_board::is_win(const init_board& m)
 
 
 
-void init_board::pc_move(init_board& m)
+void Board::pc_move()
 {
 	cout << "电脑移动" << endl;
 	while (1)
 	{
-		int x = rand() % line;
-		int y = rand() % column;
+		int x = rand() % row;
+		int y = rand() % col;
 		if (a[x][y] == ' ')
 		{
 			a[x][y] = '#';

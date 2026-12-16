@@ -1,20 +1,19 @@
 #pragma once
 #include<iostream>
 using namespace std;
-#define line 3
-#define column 3
+#define row 3
+#define col 3
 #include <array>
 void menu();
-class init_board
+class Board
 {
 public:
-	friend bool is_full(const init_board& m);
-	init_board(int i =1);
-	void printf_board(init_board & m);
-	void play_move(init_board& m);
-	char is_win(const init_board& m);
-	void pc_move(init_board& m);
+     Board(int i =1);
+	 bool is_full() const;
+	void display_board();
+	void play_move();
+	char is_win();
+	void pc_move();
 private:
 	char a[3][3];
-	static bool is_full(const init_board& m);
 };
